@@ -2137,7 +2137,7 @@ export type GetPlayersByIdTierData = {
   };
 
 export interface GetNbaLeadersParams {
-  /** Case-insensitive displayed team abbreviation or canonical team UUID. Filters after league rank and before limit; full-player totals and league ranks are preserved. Attribution: latest non-null team in the requested window. Unknown values return empty leaders. When team_id is also supplied, team_id takes precedence and this parameter is ignored; team_id retains team-local ranks. */
+  /** Case-insensitive displayed team abbreviation or canonical team UUID. Filters after league rank and before limit; full-player totals and league ranks are preserved. Attribution: latest non-null team in the requested window. Unknown values return 400 with error.code bad_request. Use an NBA team abbreviation such as BOS or a canonical team UUID from GET /v1/teams. When team_id is also supplied, team_id takes precedence and this parameter is ignored; team_id retains team-local ranks. */
   team?: string;
   /** Per-game leaderboard category. The first 19 mirror the upstream GOAT leaders vocabulary; ts_pct and per are BBS-derived additions. */
   stat?: "ast" | "blk" | "dreb" | "eff" | "fg3a" | "fg3m" | "fg3_pct" | "fga" | "fgm" | "fg_pct" | "fta" | "ftm" | "ft_pct" | "min" | "oreb" | "pts" | "reb" | "stl" | "tov" | "ts_pct" | "per";
