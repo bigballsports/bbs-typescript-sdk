@@ -2401,6 +2401,8 @@ export type GetMatchesByIdWeatherData = {
     longitude?: number | null;
     /** Whether the venue is open to the sky. */
     roof?: "open" | "fixed" | "retractable" | "unknown";
+    /** When the coordinates in this object were written. This describes the DATA, not the cache: `meta.cache_age_ms` says how old our cached response is, and the two are different numbers. Null when the venue has no coordinates, or when none was recorded. Where a stored reading is served, this is the instant that reading's own copy of the coordinates was written, which is the pair the reading actually describes. */
+    coordinates_as_of?: string | null;
   });
     forecast?: (null | {
     temperature_c?: number | null;
@@ -2417,6 +2419,8 @@ export type GetMatchesByIdWeatherData = {
     /** true = measured after the fact, false = predicted beforehand. */
     observed?: boolean;
   });
+    /** When the `forecast` reading above was written. Carried separately from `venue.coordinates_as_of` because the two are written by different producers and either can be months older than the other. Null whenever no write time is known for the served reading, which includes every reading fetched live for this request: the provider does not state when it produced the reading, and the instant we called is the request time, not the data's vintage. Null is never a substitute for `meta.cache_age_ms`, which measures our cached copy instead. */
+    forecast_as_of?: string | null;
     note?: string;
     /** Stable reason that forecast is null. */
     unavailable_reason?: "venue_unknown" | "venue_not_geocoded" | "roof_fixed" | "roof_retractable_state_unknown" | "roof_unknown" | "provider_licence_pending" | "beyond_forecast_horizon" | "provider_no_data" | "no_reading_for_kickoff_hour";
