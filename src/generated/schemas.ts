@@ -872,6 +872,10 @@ export type Event = {
 export type FixtureTeamStatistics = {
     team_id?: StoredId;
     team_name?: string | null;
+    /** When this team's stat line was last written by its producer. This describes the DATA, not the cache: `meta.cache_age_ms` tells you how old the cached response is, and the two are different numbers. Null when the producer recorded no write time. */
+    stats_as_of?: string | null;
+    /** When `expected_goals` for this team was last written. Carried separately from `stats_as_of` because supplemental xG has its own stored timestamp and can be older or newer than the rest of the line. Null when unknown, and absent where xG is not entitled. */
+    expected_goals_as_of?: string | null;
     shots_on_target?: number | null;
     shots_off_target?: number | null;
     total_shots?: number | null;

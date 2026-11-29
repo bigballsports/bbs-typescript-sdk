@@ -2875,7 +2875,7 @@ export const operations = {
     queryParams: ["team_id"],
     tag: "matches",
     responseTyped: true,
-    fieldEntitlements: [{"path":"data.home.expected_goals","minPlan":"solo","belowFloor":"ABSENT"},{"path":"data.away.expected_goals","minPlan":"solo","belowFloor":"ABSENT"}],
+    fieldEntitlements: [{"path":"data.home.expected_goals","minPlan":"solo","belowFloor":"ABSENT"},{"path":"data.away.expected_goals","minPlan":"solo","belowFloor":"ABSENT"},{"path":"data.home.expected_goals_as_of","minPlan":"solo","belowFloor":"ABSENT"},{"path":"data.away.expected_goals_as_of","minPlan":"solo","belowFloor":"ABSENT"}],
   },
   getTeamsById: {
     method: 'get',
