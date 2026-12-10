@@ -690,6 +690,8 @@ export type Team = {
     id: StoredId;
     sport: Sport;
     name: string;
+    /** The club's name in its own language, when that differs from the canonical `name`. NULL means the canonical already IS the native form, so it is not a gap: "1. FC Union Berlin" carries null because that IS its German name, while "Bayern Munich" carries "FC Bayern München". Additive as of 2026-12-05 and populated on 11 teams, all association football. `name` is unchanged and remains the field to key on; this one is for display. `?name=` already searches it, so either spelling resolves the same team. */
+    native_name: string | null;
     short_name?: unknown;
     /** League display name */
     league?: unknown;
