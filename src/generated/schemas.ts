@@ -743,7 +743,7 @@ export type Player = {
     position?: string;
     shirt_number?: number;
     date_of_birth?: string;
-    nationality?: string;
+    nationality?: string | null;
     height_cm?: number;
     weight_kg?: number;
     /** Player headshot, served from our own `/v1/assets/{id}` endpoint (or, for official league CDNs, as a direct hotlink). ALWAYS PRESENT when a route serves this field, and `null` rather than omitted when there is no image; so `'headshot_url' in player` asks whether the route serves headshots, while `player.headshot_url !== null` asks whether this player has one. Plan-gated as a field inside a 200, never a 403: below Solo the key is present with `null` and the response carries one `meta.headshot_note` naming the plan that grants it. Solo and above get the URL. Added to `/v1/players/{id}` on 2026-09-28; it was absent there on every tier, including Pro, while `/v1/players`, `/v1/players/{id}/profile` and `/v1/stored/players` all served it. */
