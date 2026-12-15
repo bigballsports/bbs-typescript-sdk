@@ -1685,9 +1685,7 @@ export interface GetAthletesByIdParams {
   sport: "mma" | "boxing";
 }
 
-export type GetAthletesByIdData = {
-    players?: (Schemas.FieldResult | null);
-  };
+export type GetAthletesByIdData = Schemas.CombatAthlete;
 
 export interface GetAthletesByIdRecordParams {
   id: Schemas.StoredId;
@@ -1696,7 +1694,10 @@ export interface GetAthletesByIdRecordParams {
 }
 
 export type GetAthletesByIdRecordData = {
-    historical?: (Schemas.FieldResult | null);
+    athlete_id: string;
+    name: string;
+    /** null means the record is not known. Never a fabricated 0-0-0-0. */
+    record: (Schemas.CombatAthleteRecord | null);
   };
 
 export interface GetStoredMatchesParams {
@@ -2490,20 +2491,7 @@ export interface GetAthletesParams {
   page?: number;
 }
 
-export type GetAthletesData = Array<{
-    id: string;
-    name: string;
-    nationality?: string | null;
-    dob?: string | null;
-    height_cm?: number | null;
-    reach_cm?: number | null;
-    stance?: string | null;
-    weight_class?: string | null;
-    current_ranking?: number | null;
-    record?: unknown;
-    photo_url?: string | null;
-    external_ids?: Record<string, string | null>;
-  }>;
+export type GetAthletesData = Array<Schemas.CombatAthlete>;
 
 export interface GetPlayersByIdShotsParams {
   /** Canonical player id from /v1/players. */

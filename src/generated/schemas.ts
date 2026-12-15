@@ -552,6 +552,39 @@ export type FieldResult = {
     ttlSeconds: number;
   };
 
+/**
+ * A known competitive record. Present only when all four counts are known; the containing `record` is null otherwise. A zero here is a measured zero.
+ */
+export type CombatAthleteRecord = {
+    wins: number;
+    losses: number;
+    draws: number;
+    /** Bouts ruled no contest. Counted separately from draws. */
+    no_contests: number;
+  };
+
+/**
+ * One boxing or MMA fighter profile. Every field except `id` and `name` is nullable, and a null is always "not held", never a zero or an empty string standing in for one.
+ */
+export type CombatAthlete = {
+    /** Canonical athlete id. Scoped to the requested sport: a boxing id does not resolve an MMA row. */
+    id: string;
+    name: string;
+    nationality?: string | null;
+    dob?: string | null;
+    height_cm?: number | null;
+    reach_cm?: number | null;
+    stance?: string | null;
+    weight_class?: string | null;
+    current_ranking?: number | null;
+    /** The win-loss-draw-no-contest record, or null when it is not known for this fighter. Never a fabricated 0-0-0-0. */
+    record?: (CombatAthleteRecord | null);
+    /** A BigBalls-hosted `/v1/assets/{id}` URL, or null when no portrait is held. Null is common and is not an error. */
+    photo_url?: string | null;
+    /** Cross-reference ids for this fighter in outside registries, keyed by a source-neutral attribute name. A value is an opaque string; a null means we hold no id of that kind. The attribute NAMES changed in version `2026-11-09`, so read them from the response rather than hard-coding them, and send `Bbs-Version` if you need a fixed set. */
+    external_ids?: Record<string, string | null> | null;
+  };
+
 export type CricketBattingCareer = {
     innings: number;
     /** Innings ended undismissed (includes retired hurt / retired not out). */
