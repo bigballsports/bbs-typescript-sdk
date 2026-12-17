@@ -1655,6 +1655,12 @@ export interface GetFightCardsParams {
   date?: string;
   /** Optional IANA time zone name (e.g. America/New_York). UFC: ?date= then selects the local calendar day in that zone. Boxing: validated but not applied, because a published event date is already the local date where the card takes place. Offsets such as -05:00 are rejected with 400. Example: ?sport=mma&date=2026-09-12&tz=America/New_York. */
   tz?: string;
+  /** Page size: how many cards to return. Default 25. */
+  limit?: number;
+  /** Number of cards to skip. Page through the whole population by stepping offset by limit until offset reaches meta.total. An explicit offset wins over page. */
+  offset?: number;
+  /** 1-based page number. Resolved to offset = (page - 1) * limit, using the limit that applies to the request. Not an alias for a raw offset. */
+  page?: number;
 }
 
 export type GetFightCardsData = Array<unknown>;
@@ -2487,7 +2493,7 @@ export interface GetAthletesParams {
   name?: string;
   limit?: number;
   offset?: number;
-  /** Alias for offset; explicit offset wins. */
+  /** 1-based page number, resolved to offset = (page - 1) * limit. An explicit offset wins. */
   page?: number;
 }
 
@@ -3583,7 +3589,7 @@ export const operations = {
     method: 'get',
     path: "/v1/fight-cards",
     pathParams: [],
-    queryParams: ["sport","promotion","date","tz"],
+    queryParams: ["sport","promotion","date","tz","limit","offset","page"],
     tag: "combat",
     responseTyped: true,
   },
